@@ -7,7 +7,7 @@ from starlette.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.middleware.logging import StructuredLoggingMiddleware
 from app.middleware.security import SecurityHeadersMiddleware
-from app.routers import health
+from app.routers import auth, health, todos
 from app.store.memory import store
 
 
@@ -38,6 +38,8 @@ def create_app() -> FastAPI:
     app.add_middleware(StructuredLoggingMiddleware)
 
     app.include_router(health.router)
+    app.include_router(auth.router)
+    app.include_router(todos.router)
 
     return app
 

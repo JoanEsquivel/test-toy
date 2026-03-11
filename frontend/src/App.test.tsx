@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react"
 import App from "./App"
 
 describe("App", () => {
-  it("renders the heading", () => {
+  it("renders the login page by default", async () => {
     render(<App />)
-    expect(screen.getByText("Test-Toy")).toBeInTheDocument()
+    expect(await screen.findByTestId("login-submit-button")).toBeInTheDocument()
   })
 })

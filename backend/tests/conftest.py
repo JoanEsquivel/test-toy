@@ -18,9 +18,10 @@ def client():
 
 
 @pytest.fixture
-def auth_token() -> str:
-    """Provide a placeholder auth token for testing.
-
-    Full JWT token generation added in auth story.
-    """
-    return "test-token-placeholder"  # noqa: S105
+def auth_token(client: TestClient) -> str:
+    """Provide a real auth token by logging in as testuser."""
+    response = client.post(
+        "/api/v1/auth/login",
+        json={"username": "testuser", "password": "password123"},
+    )
+    return response.json()["token"]
