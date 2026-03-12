@@ -1,30 +1,44 @@
 # Mode: vibium
 
-> **Status: Not yet implemented.** This is a placeholder for future Vibium support.
+Use `vibium` CLI commands (via `Bash(vibium:*)`) for all browser interactions.
+Full command reference is provided by the **vibe-check** skill — follow it.
 
-## When Available, Vibium Should:
-1. Accept a target URL and evaluation mode identifier `vibium`
-2. Follow the same **evaluation protocol** as other modes
-3. Produce a test file in `e2e-tests/vibium/<page>.spec.ts` following `shared-test-spec.md`
-4. Report the same metrics report format from `token-tracking.md`
+## Auth Shortcut (Phase A)
 
-## Expected Interface (to implement when Vibium is added)
+```
+1. vibium go http://localhost:5173                                 # 1 auth_navigation
+2. # Obtain JWT via curl (Bash — not counted as browser call):
+   TOKEN=$(curl -s -X POST http://localhost:8000/api/v1/auth/login \
+     -H 'Content-Type: application/json' \
+     -d '{"username":"testuser","password":"password123"}' | jq -r '.token')
+3. vibium eval "localStorage.setItem('token', '$TOKEN')"           # 1 auth_interaction
+4. vibium go http://localhost:5173/<target>                         # Phase B starts (1 navigation)
+```
 
-| Protocol Step   | Expected Vibium action               |
-|-----------------|--------------------------------------|
-| Navigate        | Go to target URL                     |
-| Observe         | Capture page structure (text/tree preferred) |
-| Interact        | Click / fill using element references |
-| Post-action obs | Observe page after state change      |
-| Close           | Clean up session                     |
+Skip Phase A entirely when the target IS the login page.
 
-## Integration Checklist (for when Vibium is available)
-- [ ] Add Vibium tool to `allowed-tools` in `e2e-tool-evaluator.md`
-- [ ] Document Vibium commands in this file (navigate, snapshot, click, fill, close equivalents)
-- [ ] Add permissions to `.claude/settings.local.json` if Vibium uses bash commands
-- [ ] Verify Vibium snapshot format (text vs image — prefer text for token efficiency)
-- [ ] Test with `http://localhost:5173/login` as baseline
+## Counting Rules
 
-## Current Behavior
-When the user selects `vibium` mode, the agent should respond:
-> "Vibium mode is not yet configured. Please see `.claude/skills/e2e-test-gen/references/mode-vibium.md` to add Vibium support."
+| Aspect | Rule |
+|--------|------|
+| `vibium go` | Does NOT auto-return a snapshot. Must call `vibium map` after → **+1 observation** |
+| `vibium map` | Returns @refs. Use these for click/fill/check. Count as **+1 observation** |
+| `vibium diff map` | Incremental changes. Count as **+1 observation** |
+| `vibium click/fill/check/uncheck` | Count as **+1 interaction** each |
+| `vibium eval` | Count as **+1 interaction** |
+| `vibium start/stop` | Session lifecycle — **not counted** |
+| `vibium find` | Count as **+1 observation** |
+| `curl/jq` | Auth setup — **not counted** as browser call |
+
+## Key Advantages
+
+- `check`/`uncheck` are idempotent (like playwright-cli)
+- `diff map` gives incremental changes (like MCP's changed snapshots)
+- `find --text/--label/--testid` for semantic element lookup without mapping entire page
+- Command chaining with `&&` for atomic sequences
+- Daemon keeps browser alive between commands (potentially more stable than playwright-cli)
+
+## Key Limitations
+
+- `fill` is per-field (no batching like MCP's `fill_form`)
+- No auto-snapshots (explicit `map` required after every navigation/interaction, like MCP)

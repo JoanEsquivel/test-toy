@@ -21,6 +21,11 @@
       "sourceType": "github",
       "computedHash": "d05974df076f695f96b4e4c263ad19f2aaffe8ee6248c1b07a634dd9ed0ea51e"
     },
+    "vibe-check": {
+      "source": "VibiumDev/vibium",
+      "sourceType": "github",
+      "computedHash": "98a48e1e1e4c60eb3a1836c5dfe5afe9c02eba9ed5c602d24bfc95b4b9dba3a1"
+    },
     "web-accessibility": {
       "source": "supercent-io/skills-template",
       "sourceType": "github",

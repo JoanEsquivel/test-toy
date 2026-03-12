@@ -25,6 +25,7 @@ Auth overhead is tracked in its own buckets so it does not distort page-evaluati
 3. Inject JWT into localStorage using the mode's best tool → **+1 auth_interaction**
    - CLI: `playwright-cli localstorage-set token <JWT>`
    - MCP: `browser_evaluate({ expression: "localStorage.setItem('token', '<JWT>')" })`
+   - Vibium: `vibium eval "localStorage.setItem('token', '<JWT>')"`
 4. Navigate to the target page URL → this is **Phase B Step 1** (counted there)
 
 **Exception — Login page evaluation:** When the target IS the login page, skip Phase A entirely (no auth needed).
@@ -38,6 +39,7 @@ Go to the target URL. Count **+1 navigation**.
 
 - **CLI**: `playwright-cli open <url>` or `playwright-cli goto <url>` — auto-returns a snapshot. Read it. Do NOT call `snapshot` separately.
 - **MCP**: `browser_navigate({ url })` — then call `browser_snapshot()` once → **+1 observation**.
+- **Vibium**: `vibium go <url>` — then call `vibium map` once → **+1 observation**.
 
 ### B2: Observe (0–1 browser calls)
 Extract in one pass from the snapshot:
@@ -47,6 +49,7 @@ Extract in one pass from the snapshot:
 
 - **CLI**: Read the auto-snapshot from B1 → **+0 observation** (already included in command output).
 - **MCP**: Use the snapshot from B1 → **+0 additional** (already counted in B1).
+- **Vibium**: Use the map from B1 → **+0 additional** (already counted in B1).
 
 ### B3: Interact (max 3 browser calls)
 Choose **one** representative interaction based on what you observed. Use the best tool for the job:
@@ -62,6 +65,7 @@ Choose **one** representative interaction based on what you observed. Use the be
 After any state-changing interaction, verify the result:
 - **CLI**: Read the auto-returned snapshot → **+0 observation**.
 - **MCP**: Call `browser_snapshot()` once → **+1 observation**.
+- **Vibium**: Call `vibium map` or `vibium diff map` once → **+1 observation**.
 
 ### B4: Generate Test (1 Write call)
 Using all info gathered, write a complete test file following `shared-test-spec.md`.

@@ -5,6 +5,7 @@ description: Evaluates browser automation tools (playwright-mcp, playwright-cli,
 skills:
   - playwright-cli
   - e2e-test-gen
+  - vibe-check
 allowed-tools:
   - mcp__playwright__browser_navigate
   - mcp__playwright__browser_snapshot
@@ -33,6 +34,7 @@ allowed-tools:
   - Bash(npx:*)
   - Bash(curl:*)
   - Bash(jq:*)
+  - Bash(vibium:*)
   - Bash(cd:*)
   - Bash(mkdir:*)
   - Bash(ls:*)
@@ -150,7 +152,7 @@ Output this EXACTLY at the end:
 Parse the mode from the user's instruction:
 - `playwright-mcp` → use `mcp__playwright__*` tools
 - `playwright-cli` → use `Bash(playwright-cli:*)` commands
-- `vibium` → read `references/mode-vibium.md` and follow its instructions
+- `vibium` → use `Bash(vibium:*)` commands. The **vibe-check** skill has the full CLI reference. Read `references/mode-vibium.md` for counting rules and auth shortcut
 
 If no mode is specified, ask: "Which mode? (playwright-mcp / playwright-cli / vibium)"
 
@@ -159,5 +161,5 @@ If no mode is specified, ask: "Which mode? (playwright-mcp / playwright-cli / vi
 - `references/shared-test-spec.md` — test file format
 - `references/mode-playwright-mcp.md` — MCP tool instructions
 - `references/mode-playwright-cli.md` — CLI command instructions
-- `references/mode-vibium.md` — Vibium placeholder
+- `references/mode-vibium.md` — Vibium counting rules & auth shortcut
 - `references/token-tracking.md` — 2-phase metrics template
